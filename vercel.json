@@ -49,5 +49,27 @@
   "api/mapa.js": {
    "maxDuration": 60
   }
- }
+ },
+ "rewrites": [
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
+     "value": "patroadobras.vercel.app"
+    }
+   ],
+   "destination": "/bras/app"
+  },
+  {
+   "source": "/app",
+   "has": [
+    {
+     "type": "host",
+     "value": "patroadobras.vercel.app"
+    }
+   ],
+   "destination": "/bras/app"
+  }
+ ]
 }

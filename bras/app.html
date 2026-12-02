@@ -115,7 +115,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:#6b4a5b;margin:10px 0
 <div class="toast" id="toast"></div>
 
 <script>
-const CHECKOUT = '/bras/';
+const CHECKOUT = '/';
 const $ = id => document.getElementById(id);
 const LS = { get(k, d) { try { const v = localStorage.getItem('pb_' + k); return v == null ? d : JSON.parse(v) } catch { return d } }, set(k, v) { try { localStorage.setItem('pb_' + k, JSON.stringify(v)) } catch {} } };
 const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200) };
