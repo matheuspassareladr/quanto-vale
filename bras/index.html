@@ -219,7 +219,7 @@ $('som').onclick = () => { const v = $('vid'); v.muted = false; v.loop = false; 
 function vaiOferta(e) { e.preventDefault(); $('oferta').scrollIntoView({ behavior: 'smooth' }) }
 document.querySelectorAll('a.chk').forEach(a => {
   a.href = CHECKOUT || '#oferta';
-  a.addEventListener('click', e => { if (!CHECKOUT) { e.preventDefault(); $('oferta').scrollIntoView({ behavior: 'smooth' }); return } fbq('track', 'InitiateCheckout', { value: 47, currency: 'BRL' }) });
+  a.addEventListener('click', e => { if (!CHECKOUT) { e.preventDefault(); $('oferta').scrollIntoView({ behavior: 'smooth' }); return } });
 });
 function relogio() {
   let s = Math.max(0, Math.floor((FIM - Date.now()) / 1000));
