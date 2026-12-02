@@ -32,6 +32,7 @@ ul{list-style:none}li{display:flex;gap:10px;font-size:14.5px;font-weight:600;pad
 .down{display:none}.down.on{display:block}
 </style></head><body>
 <div class="ok">✅ Pagamento aprovado! Seu acesso ao app chegou no seu e-mail</div>
+<script>fbq('track','Purchase',{value:47,currency:'BRL'});</script>
 <div class="wrap">
 
 <section id="up">
@@ -97,7 +98,7 @@ const $ = id => document.getElementById(id);
 const mostra = id => { ['up', 'down', 'fim'].forEach(s => { const e = $(s); e.classList.toggle('on', s === id); e.style.display = s === id ? 'block' : 'none' }); scrollTo(0, 0) };
 function baixa() { DOWN ? mostra('down') : fim() }
 function fim() { mostra('fim') }
-mostra('up');
+UP ? mostra('up') : mostra('fim');
 $('sim').href = UP || '#'; $('sim2').href = DOWN || '#';
 $('sim').onclick = e => { if (!UP) { e.preventDefault(); fim() } };
 $('sim2').onclick = e => { if (!DOWN) { e.preventDefault(); fim() } };
