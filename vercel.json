@@ -72,7 +72,28 @@
    "maxDuration": 60
   }
  },
- "rewrites": [],
+ "rewrites": [
+  {
+   "source": "/vip",
+   "has": [
+    {
+     "type": "host",
+     "value": "patroadobras.vercel.app"
+    }
+   ],
+   "destination": "/bras/vip"
+  },
+  {
+   "source": "/aguardando",
+   "has": [
+    {
+     "type": "host",
+     "value": "patroadobras.vercel.app"
+    }
+   ],
+   "destination": "/bras/aguardando"
+  }
+ ],
  "headers": [
   {
    "source": "/bras/m/(.*)",
