@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>ponte</title></head><body>
+<p id="s">enviando…</p>
+<script>
+(async () => {
+  const nomes = ['patroa_a_comecando.mp4', 'patroa_b_atravessador.mp4', 'patroa_c_excursao.mp4'];
+  const alvo = window.opener || window.parent;
+  for (const n of nomes) {
+    const b = await fetch(n).then(r => r.blob());
+    alvo.postMessage({ ponte: true, nome: n, blob: b }, '*');
+  }
+  alvo.postMessage({ ponte: true, fim: true }, '*');
+  document.getElementById('s').textContent = 'ok';
+})();
+</script></body></html>
