@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Patroa do Brás · Fornecedores do Brás</title>
+<meta name="theme-color" content="#e6338a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--rosa:#e6338a;--rosa2:#ff6fb5;--claro:#fff6fa;--txt:#2b1020;--sub:#8a6b7b;--linha:#f3d6e4;--verde:#25d366}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--claro);color:var(--txt);min-height:100vh;padding-bottom:84px}
+.hd{background:linear-gradient(135deg,var(--rosa),var(--rosa2));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 16px;position:sticky;top:0;z-index:20;box-shadow:0 6px 20px rgba(230,51,138,.25)}
+.hd .l{font-weight:900;font-size:21px;display:flex;align-items:center;gap:8px}.hd .s{font-size:12.5px;opacity:.92;margin-top:1px}
+.wrap{max-width:640px;margin:0 auto;padding:14px 14px 0}
+.busca{display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--linha);border-radius:14px;padding:10px 12px;margin-top:12px}
+.busca input{border:0;outline:0;font:inherit;font-size:15px;flex:1;background:transparent;color:var(--txt)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:8px 13px;border-radius:999px;background:#fff;border:2px solid var(--linha);color:#a3376d;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.chip small{opacity:.7;font-weight:600}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px;font-size:13px}
+.tg{display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid var(--linha);border-radius:10px;padding:6px 10px;font-weight:600;color:#6b4a5b;cursor:pointer}
+.tg.on{border-color:var(--verde);color:#128c4a;background:#effcf4}
+select.tg{font:inherit;font-weight:600}
+.res{font-size:13px;color:var(--sub);margin:4px 2px 10px}
+.card{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px rgba(120,20,70,.08);position:relative}
+.card .nm{font-weight:800;font-size:16.5px;padding-right:34px}
+.card .lc{font-size:12.5px;color:var(--sub);margin:3px 0 8px;line-height:1.45}
+.bd{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 8px;border-radius:8px;margin:0 5px 6px 0;background:#fde7f1;color:#a3376d}
+.bd.i{background:#f2f0f6;color:#5a4a63}.bd.ok{background:#e7f8ee;color:#137a3e}.bd.w{background:#fff4d6;color:#7a5600}
+.acts{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:10px 13px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;text-decoration:none}
+.b-wa{background:var(--verde);color:#fff;flex:1}.b-ig{background:linear-gradient(45deg,#f9a03f,#e1306c,#833ab4);color:#fff}.b-mp{background:#eef2ff;color:#3446a8}.b-st{background:#fde7f1;color:#a3376d}
+.fav{position:absolute;top:10px;right:10px;background:none;border:0;font-size:22px;cursor:pointer}
+.mais{display:block;margin:6px auto 20px;background:#fff;border:2px solid var(--linha);color:#a3376d}
+.lock{background:linear-gradient(135deg,#2b1020,#5a1a3c);color:#fff;border-radius:20px;padding:20px;margin:6px 0 16px;text-align:center}
+.lock h3{font-size:19px;font-weight:900}.lock p{font-size:13.5px;opacity:.9;margin:6px 0 14px}
+.lock .btn{background:linear-gradient(135deg,#ffd36b,#f5b400);color:#3a2600;font-size:15px;padding:13px 18px;width:100%}
+.lock .cod{display:flex;gap:6px;margin-top:10px}.lock input{flex:1;border:0;border-radius:10px;padding:10px;font:inherit;text-transform:uppercase}
+.borrado{filter:blur(4px);opacity:.55;pointer-events:none;user-select:none}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--linha);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:30}
+.nav button{flex:1;background:none;border:0;font:inherit;font-size:11px;font-weight:700;color:#b08a9d;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;cursor:pointer}
+.nav button b{font-size:21px}.nav button.on{color:var(--rosa)}
+.pg{display:none}.pg.on{display:block}
+.box{background:#fff;border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(120,20,70,.08)}
+.box h2{font-size:18px;font-weight:900;margin-bottom:6px}.box p,.box li{font-size:14px;line-height:1.55;color:#4a3340}.box ul{padding-left:18px;margin-top:6px}.box li{margin-bottom:6px}
+label.f{display:block;font-size:13px;font-weight:700;color:#6b4a5b;margin:10px 0 4px}
+.f input{width:100%;border:2px solid var(--linha);border-radius:12px;padding:11px;font:inherit;font-size:16px;color:var(--txt)}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.kpi div{background:var(--claro);border-radius:14px;padding:12px;text-align:center}.kpi b{display:block;font-size:22px;color:var(--rosa);font-weight:900}.kpi span{font-size:12px;color:var(--sub)}
+.vazio{text-align:center;color:var(--sub);padding:30px 10px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#2b1020;color:#fff;padding:10px 16px;border-radius:12px;font-size:13.5px;opacity:0;transition:.25s;z-index:50;pointer-events:none}.toast.on{opacity:1}
+</style></head><body>
+<div class="hd"><div class="l">👑 Patroa do Brás</div><div class="s" id="sub">Fornecedores do Brás com contato direto</div></div>
+
+<div class="wrap">
+ <!-- FORNECEDORES -->
+ <section class="pg on" id="pg-f">
+  <div id="aviso"></div>
+  <div class="busca">🔎<input id="q" placeholder="Buscar: jeans, plus size, vestido, nome da loja…" autocomplete="off"></div>
+  <div class="chips" id="chips"></div>
+  <div class="opts">
+   <span class="tg" id="soWa">💬 Só com WhatsApp</span>
+   <select class="tg" id="polo"><option value="">📍 Todos os locais</option></select>
+  </div>
+  <div class="res" id="res"></div>
+  <div id="lista"></div>
+  <button class="btn mais" id="mais" style="display:none">Carregar mais fornecedores</button>
+ </section>
+
+ <!-- FAVORITOS -->
+ <section class="pg" id="pg-fav"><div class="box"><h2>⭐ Meus favoritos</h2><p>Toque na estrela de um fornecedor pra salvar aqui.</p></div><div id="listaFav"></div></section>
+
+ <!-- CALCULADORA -->
+ <section class="pg" id="pg-calc">
+  <div class="box"><h2>🧮 Calculadora da Patroa</h2><p>Descubra por quanto vender cada peça sem ter prejuízo.</p>
+   <div id="calcLock"></div>
+   <div id="calcBody">
+    <label class="f">Quanto você pagou na peça (R$)<input id="c1" inputmode="decimal" value="12"></label>
+    <label class="f">Quantas peças vieram no pedido<input id="c2" inputmode="numeric" value="30"></label>
+    <label class="f">Frete + passagem/excursão do pedido todo (R$)<input id="c3" inputmode="decimal" value="90"></label>
+    <label class="f">Embalagem + taxa de cartão por peça (R$)<input id="c4" inputmode="decimal" value="2"></label>
+    <label class="f">Quanto você quer ganhar (multiplicador)<input id="c5" inputmode="decimal" value="2.5"></label>
+    <div class="kpi"><div><b id="k1">—</b><span>custo real da peça</span></div><div><b id="k2">—</b><span>preço sugerido</span></div><div><b id="k3">—</b><span>lucro por peça</span></div><div><b id="k4">—</b><span>lucro no pedido</span></div></div>
+    <p style="font-size:12px;margin-top:10px;color:var(--sub)">Dica: preço terminado em ,90 vende mais. Compare com o preço da concorrência na sua cidade.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- GUIA -->
+ <section class="pg" id="pg-guia">
+  <div class="box"><h2>📒 Guia da primeira compra no Brás</h2>
+   <ul>
+    <li><b>Peça o catálogo antes.</b> Use o botão de WhatsApp: a mensagem já pergunta pedido mínimo, se aceita CPF e se envia pra sua cidade.</li>
+    <li><b>Confira se a loja existe.</b> Todos os fornecedores daqui têm loja física num shopping de atacado do Brás. Veja o Instagram, as fotos de clientes e o número da loja.</li>
+    <li><b>Cuidado com Pix adiantado</b> pra contato que você não conferiu. Na primeira compra, prefira pedido pequeno.</li>
+    <li><b>CPF ou CNPJ:</b> muitas lojas vendem pra CPF; algumas exigem CNPJ (o MEI resolve). Pergunte antes.</li>
+    <li><b>Indo pessoalmente:</b> o Brás começa cedo. A Feira da Madrugada funciona de madrugada até a tarde; os shoppings de atacado abrem bem cedo. Vá com lista do que precisa e dinheiro separado.</li>
+    <li><b>Excursão:</b> muitas cidades têm ônibus de excursão pro Brás. Várias lojas despacham o pedido direto no ônibus da sua excursão.</li>
+    <li><b>Calcule antes de comprar:</b> use a Calculadora pra saber o preço de venda e não ficar no prejuízo.</li>
+   </ul>
+  </div>
+  <div class="box"><h2>🔑 Meus acessos</h2><p id="meusAcessos"></p>
+   <div style="display:flex;gap:6px;margin-top:10px"><input id="novoCod" placeholder="Digite um código" style="flex:1;border:2px solid var(--linha);border-radius:10px;padding:10px;font:inherit;text-transform:uppercase"><button class="btn b-st" id="addCod">Ativar</button></div>
+   <label class="f">Sua cidade (vai na mensagem pro fornecedor)<input id="cidade" placeholder="Ex.: Tubarão/SC"></label>
+  </div>
+  <p style="font-size:11.5px;color:var(--sub);text-align:center;margin:6px 10px 20px">Dados públicos dos diretórios oficiais dos shoppings de atacado do Brás e dos sites das marcas. Condições (pedido mínimo, CPF, envio) podem mudar: confirme sempre com o fornecedor. A Patroa do Brás não vende as peças e não intermedeia pagamentos.</p>
+ </section>
+</div>
+
+<nav class="nav">
+ <button class="on" data-p="f"><b>🏭</b>Fornecedores</button>
+ <button data-p="fav"><b>⭐</b>Favoritos</button>
+ <button data-p="calc"><b>🧮</b>Calculadora</button>
+ <button data-p="guia"><b>📒</b>Guia</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+const CHECKOUT = '/bras/';
+const $ = id => document.getElementById(id);
+const LS = { get(k, d) { try { const v = localStorage.getItem('pb_' + k); return v == null ? d : JSON.parse(v) } catch { return d } }, set(k, v) { try { localStorage.setItem('pb_' + k, JSON.stringify(v)) } catch {} } };
+const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2200) };
+let D = { fornecedores: [], plano: {}, total: 0, nichos: {} }, filtro = { n: '', q: '', wa: false, polo: '' }, mostrar = 30;
+let favs = new Set(LS.get('favs', []));
+
+// códigos: ?acesso=XXX (pode ter vários, separados por vírgula) + os salvos
+const url = new URLSearchParams(location.search);
+let codigos = LS.get('cods', []);
+for (const c of (url.get('acesso') || '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean)) if (!codigos.includes(c)) codigos.push(c);
+LS.set('cods', codigos);
+if (url.get('acesso')) history.replaceState(null, '', location.pathname);
+
+async function carregar() {
+  const r = await fetch('/api/bras?k=' + encodeURIComponent(codigos.join(',')), { cache: 'no-store' });
+  D = await r.json();
+  $('sub').textContent = `${D.total} fornecedores do Brás com contato direto`;
+  montarChips(); montarPolos(); render(); renderFav(); estadoCalc(); meusAcessos();
+}
+function montarChips() {
+  const ordem = ['Feminino', 'Masculino', 'Jeans', 'Plus Size', 'Infantil', 'Fitness', 'Evangélica', 'Moda Praia', 'Moda Íntima', 'Tricô', 'Calçados', 'Bolsas', 'Acessórios'];
+  $('chips').innerHTML = `<span class="chip on" data-n="">Todos <small>${D.total}</small></span>` + ordem.filter(n => D.nichos[n]).map(n => `<span class="chip" data-n="${n}">${n} <small>${D.nichos[n]}</small></span>`).join('');
+  $('chips').onclick = e => { const c = e.target.closest('.chip'); if (!c) return; [...$('chips').children].forEach(x => x.classList.toggle('on', x === c)); filtro.n = c.dataset.n; mostrar = 30; render() };
+}
+function montarPolos() {
+  const ps = [...new Set(D.fornecedores.map(f => f.polo))];
+  $('polo').innerHTML = '<option value="">📍 Todos os locais</option>' + ps.map(p => `<option>${p}</option>`).join('');
+}
+const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+function filtrados() {
+  const q = norm(filtro.q);
+  return D.fornecedores.filter(f => (!filtro.n || f.nichos.includes(filtro.n)) && (!filtro.wa || f.wa) && (!filtro.polo || f.polo === filtro.polo) &&
+    (!q || norm([f.nome, f.nichos.join(' '), f.obs, f.polo, (f.locais || []).join(' ')].join(' ')).includes(q)));
+}
+function msgWa() {
+  const cid = LS.get('cidade', '');
+  return `Olá! Encontrei vocês no app Patroa do Brás 👑 Tenho interesse em comprar no atacado pra revenda. Qual o pedido mínimo, vocês vendem pra CPF${cid ? ' e enviam pra ' + cid : ' e fazem envio'}? Pode me mandar o catálogo? Obrigada!`;
+}
+function card(f) {
+  const loc = (f.locais && f.locais.length ? f.locais.slice(0, 3).join(' · ') + (f.locais.length > 3 ? ' …' : '') + '<br>' : '') + (f.end || '');
+  const tags = f.nichos.map(n => `<span class="bd">${n}</span>`).join('') + (f.min ? `<span class="bd w">Pedido mín. ${f.min}</span>` : '') + (f.cpf ? `<span class="bd ${/exige/i.test(f.cpf) ? 'i' : 'ok'}">${f.cpf}</span>` : '');
+  const mapa = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((f.polo && !/Marcas/.test(f.polo) ? f.polo + ' ' : '') + (f.end || 'Brás São Paulo'));
+  return `<div class="card"><button class="fav" data-id="${f.id}">${favs.has(f.id) ? '⭐' : '☆'}</button>
+   <div class="nm">${f.nome}</div><div class="lc">📍 ${f.polo && !/Marcas/.test(f.polo) ? '<b>' + f.polo + '</b> · ' : ''}${loc}</div>${tags}${f.obs ? `<div class="lc">${f.obs}</div>` : ''}
+   <div class="acts">${f.wa ? `<a class="btn b-wa" target="_blank" rel="noopener" href="https://wa.me/55${f.wa}?text=${encodeURIComponent(msgWa())}">💬 Chamar no WhatsApp</a>` : (f.tel ? `<a class="btn b-wa" href="tel:+55${f.tel}">📞 Ligar</a>` : '')}
+   ${f.ig ? `<a class="btn b-ig" target="_blank" rel="noopener" href="https://instagram.com/${f.ig}">📸 @${f.ig}</a>` : ''}
+   ${f.site ? `<a class="btn b-st" target="_blank" rel="noopener" href="${f.site}">🌐 Site</a>` : ''}
+   <a class="btn b-mp" target="_blank" rel="noopener" href="${mapa}">🗺️ Mapa</a></div></div>`;
+}
+function render() {
+  const L = filtrados();
+  let html = L.slice(0, mostrar).map(card).join('');
+  if (D.teste) {
+    const falt = D.total - D.fornecedores.length;
+    $('aviso').innerHTML = `<div class="lock"><h3>🔒 Modo teste</h3><p>Você está vendo ${D.fornecedores.length} de <b>${D.total} fornecedores</b>. Libere todos, com WhatsApp e Instagram de cada loja.</p><a class="btn" href="${CHECKOUT}">Liberar os ${D.total} fornecedores →</a><div class="cod"><input id="codTeste" placeholder="Já comprei: digite o código"><button class="btn" id="okTeste" style="width:auto;padding:10px 14px">OK</button></div></div>`;
+    html += `<div class="borrado">${Array.from({ length: 3 }, () => card({ id: 0, nome: 'Fornecedor do Brás', polo: 'Shopping de atacado', nichos: [filtro.n || 'Feminino'], locais: ['Loja ···'], end: 'Brás, São Paulo/SP', wa: '11900000000', ig: 'fornecedor' })).join('')}</div>`
+      + `<div class="lock"><h3>+ ${falt} fornecedores bloqueados</h3><p>Feminino, masculino, jeans, plus size, infantil, fitness e mais, com contato direto.</p><a class="btn" href="${CHECKOUT}">Quero acesso completo →</a></div>`;
+    setTimeout(() => { const b = $('okTeste'); if (b) b.onclick = () => addCodigo($('codTeste').value) }, 0);
+  } else $('aviso').innerHTML = '';
+  $('lista').innerHTML = html || '<div class="vazio">Nenhum fornecedor com esse filtro. Tente outra palavra.</div>';
+  $('res').textContent = `${L.length} fornecedor${L.length === 1 ? '' : 'es'}${filtro.n ? ' em ' + filtro.n : ''}`;
+  $('mais').style.display = L.length > mostrar ? 'block' : 'none';
+}
+function renderFav() {
+  const L = D.fornecedores.filter(f => favs.has(f.id));
+  $('listaFav').innerHTML = L.length ? L.map(card).join('') : '<div class="vazio">Nenhum favorito ainda.</div>';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('.fav'); if (!b) return;
+  const id = +b.dataset.id; if (!id) return;
+  favs.has(id) ? favs.delete(id) : favs.add(id); LS.set('favs', [...favs]);
+  toast(favs.has(id) ? 'Salvo nos favoritos ⭐' : 'Removido dos favoritos'); render(); renderFav();
+});
+$('q').oninput = e => { filtro.q = e.target.value; mostrar = 30; render() };
+$('soWa').onclick = () => { filtro.wa = !filtro.wa; $('soWa').classList.toggle('on', filtro.wa); mostrar = 30; render() };
+$('polo').onchange = e => { filtro.polo = e.target.value; mostrar = 30; render() };
+$('mais').onclick = () => { mostrar += 30; render() };
+document.querySelector('.nav').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.nav button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.pg').forEach(p => p.classList.toggle('on', p.id === 'pg-' + b.dataset.p)); scrollTo(0, 0) };
+
+// calculadora
+const num = id => parseFloat(String($(id).value).replace(',', '.')) || 0;
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+function calc() {
+  const peca = num('c1'), qtd = Math.max(1, num('c2')), frete = num('c3'), extra = num('c4'), mult = num('c5') || 2;
+  const custo = peca + frete / qtd + extra; let preco = custo * mult; preco = Math.ceil(preco) - 0.1; if (preco < custo) preco = custo;
+  $('k1').textContent = brl(custo); $('k2').textContent = brl(preco); $('k3').textContent = brl(preco - custo); $('k4').textContent = brl((preco - custo) * qtd);
+}
+['c1', 'c2', 'c3', 'c4', 'c5'].forEach(id => $(id).oninput = calc);
+function estadoCalc() {
+  const ok = D.plano && D.plano.calc;
+  $('calcBody').classList.toggle('borrado', !ok);
+  $('calcLock').innerHTML = ok ? '' : `<div class="lock" style="margin-top:10px"><h3>🔒 Calculadora da Patroa</h3><p>Liberada pra quem adicionou a calculadora na compra.</p><div class="cod"><input id="codCalc" placeholder="Digite o código da calculadora"><button class="btn" style="width:auto;padding:10px 14px" onclick="addCodigo(document.getElementById('codCalc').value)">OK</button></div></div>`;
+  calc();
+}
+function meusAcessos() {
+  const p = D.plano || {};
+  $('meusAcessos').innerHTML = [`${p.app ? '✅' : '🔒'} Fornecedores (${D.total})`, `${p.calc ? '✅' : '🔒'} Calculadora da Patroa`, `${p.loja10 ? '✅' : '🔒'} Fornecedores Loja de R$10`].join('<br>');
+  $('cidade').value = LS.get('cidade', '');
+}
+$('cidade').onchange = e => { LS.set('cidade', e.target.value.trim()); toast('Cidade salva') };
+function addCodigo(c) { c = String(c || '').trim().toUpperCase(); if (!c) return; if (!codigos.includes(c)) codigos.push(c); LS.set('cods', codigos); carregar().then(() => toast(D.plano.app || D.plano.calc ? 'Acesso liberado ✅' : 'Código não encontrado')) }
+$('addCod').onclick = () => addCodigo($('novoCod').value);
+carregar();
+</script></body></html>
