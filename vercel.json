@@ -72,5 +72,16 @@
    "maxDuration": 60
   }
  },
- "rewrites": []
+ "rewrites": [],
+ "headers": [
+  {
+   "source": "/bras/m/(.*)",
+   "headers": [
+    {
+     "key": "Access-Control-Allow-Origin",
+     "value": "*"
+    }
+   ]
+  }
+ ]
 }
