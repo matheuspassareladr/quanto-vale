@@ -6,6 +6,28 @@
    "has": [
     {
      "type": "host",
+     "value": "patroadobras.vercel.app"
+    }
+   ],
+   "destination": "/bras/app",
+   "permanent": false
+  },
+  {
+   "source": "/app",
+   "has": [
+    {
+     "type": "host",
+     "value": "patroadobras.vercel.app"
+    }
+   ],
+   "destination": "/bras/app",
+   "permanent": false
+  },
+  {
+   "source": "/",
+   "has": [
+    {
+     "type": "host",
      "value": "mapadaaprovacaobr.vercel.app"
     }
    ],
@@ -50,26 +72,5 @@
    "maxDuration": 60
   }
  },
- "rewrites": [
-  {
-   "source": "/",
-   "has": [
-    {
-     "type": "host",
-     "value": "patroadobras.vercel.app"
-    }
-   ],
-   "destination": "/bras/app"
-  },
-  {
-   "source": "/app",
-   "has": [
-    {
-     "type": "host",
-     "value": "patroadobras.vercel.app"
-    }
-   ],
-   "destination": "/bras/app"
-  }
- ]
+ "rewrites": []
 }
